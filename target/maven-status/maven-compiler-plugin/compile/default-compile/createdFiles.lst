@@ -1,1 +1,5 @@
+com\resorthub\controller\AuthController.class
+com\resorthub\config\WebConfig.class
 com\resorthub\ResortApplication.class
+com\resorthub\repository\UserRepository.class
+com\resorthub\model\User.class
