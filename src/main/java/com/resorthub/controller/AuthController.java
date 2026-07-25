@@ -20,6 +20,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> loginRequest) {
+        System.out.println("--> Received login request for: " + loginRequest.get("emailOrPhone"));
         String emailOrPhone = loginRequest.get("emailOrPhone");
         String password = loginRequest.get("password");
 
@@ -43,15 +44,29 @@ public class AuthController {
         response.put("userId", user.getId());
         response.put("name", user.getName());
         response.put("email", user.getEmail() != null ? user.getEmail() : "Not Provided");
+        response.put("role", user.getRole() != null ? user.getRole() : "1");
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/users")
+    public ResponseEntity<?> getAllUsers() {
+        return ResponseEntity.ok(userRepository.findAll());
     }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> registerRequest) {
+        System.out.println("--> Received registration request for: " + registerRequest.get("emailOrPhone"));
         String emailOrPhone = registerRequest.get("emailOrPhone");
         String password = registerRequest.get("password");
         String name = registerRequest.get("name");
         String email = registerRequest.get("email");
+        String role = registerRequest.getOrDefault("role", "1");
+        String status = registerRequest.getOrDefault("status", "Active");
+        String joinDate = registerRequest.get("joinDate");
+        if (joinDate == null || joinDate.isEmpty()) {
+            java.time.format.DateTimeFormatter dtf = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy");
+            joinDate = java.time.LocalDate.now().format(dtf);
+        }
 
         if (emailOrPhone == null || password == null || name == null) {
             return ResponseEntity.badRequest().body(Map.of("message", "Missing fields"));
@@ -61,7 +76,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", "User already exists"));
         }
 
-        User newUser = new User(emailOrPhone, password, name, email);
+        User newUser = new User(emailOrPhone, password, name, email, role, status, joinDate);
         userRepository.save(newUser);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "User registered successfully"));
@@ -72,9 +87,11 @@ public class AuthController {
         String userIdStr = editRequest.get("userId");
         String name = editRequest.get("name");
         String email = editRequest.get("email");
+        String role = editRequest.get("role");
+        String status = editRequest.get("status");
 
-        if (userIdStr == null || name == null || email == null) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Missing fields"));
+        if (userIdStr == null) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Missing userId"));
         }
 
         Long userId;
@@ -90,10 +107,21 @@ public class AuthController {
         }
 
         User user = userOpt.get();
-        user.setName(name);
-        user.setEmail(email);
+        if (name != null) user.setName(name);
+        if (email != null) user.setEmail(email);
+        if (role != null) user.setRole(role);
+        if (status != null) user.setStatus(status);
         userRepository.save(user);
 
         return ResponseEntity.ok(Map.of("message", "Profile updated successfully"));
+    }
+
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        if (!userRepository.existsById(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+        }
+        userRepository.deleteById(id);
+        return ResponseEntity.ok(Map.of("message", "User deleted successfully"));
     }
 }
