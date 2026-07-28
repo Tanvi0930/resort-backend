@@ -25,6 +25,21 @@ public class Booking {
     @Column(nullable = false)
     private double amount;
 
+    @Column(name = "category")
+    private String category;
+
+    @Column(name = "people_count")
+    private Integer peopleCount;
+
+    @Column(name = "rooms_count")
+    private Integer roomsCount;
+
+    @Column(name = "lockers_count")
+    private Integer lockersCount;
+
+    @Column(name = "service_options")
+    private String serviceOptions;
+
     // Constructors
     public Booking() {
     }
@@ -35,6 +50,20 @@ public class Booking {
         this.date = date;
         this.status = status;
         this.amount = amount;
+    }
+
+    public Booking(String resortName, String guestName, String date, String status, double amount, 
+                   String category, Integer peopleCount, Integer roomsCount, Integer lockersCount, String serviceOptions) {
+        this.resortName = resortName;
+        this.guestName = guestName;
+        this.date = date;
+        this.status = status;
+        this.amount = amount;
+        this.category = category;
+        this.peopleCount = peopleCount;
+        this.roomsCount = roomsCount;
+        this.lockersCount = lockersCount;
+        this.serviceOptions = serviceOptions;
     }
 
     // Getters and Setters
@@ -84,5 +113,45 @@ public class Booking {
 
     public void setAmount(double amount) {
         this.amount = amount;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public Integer getPeopleCount() {
+        return peopleCount;
+    }
+
+    public void setPeopleCount(Integer peopleCount) {
+        this.peopleCount = peopleCount;
+    }
+
+    public Integer getRoomsCount() {
+        return roomsCount;
+    }
+
+    public void setRoomsCount(Integer roomsCount) {
+        this.roomsCount = roomsCount;
+    }
+
+    public Integer getLockersCount() {
+        return lockersCount;
+    }
+
+    public void setLockersCount(Integer lockersCount) {
+        this.lockersCount = lockersCount;
+    }
+
+    public String getServiceOptions() {
+        return serviceOptions;
+    }
+
+    public void setServiceOptions(String serviceOptions) {
+        this.serviceOptions = serviceOptions;
     }
 }

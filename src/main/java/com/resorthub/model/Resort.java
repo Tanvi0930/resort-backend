@@ -28,6 +28,33 @@ public class Resort {
     @Column(nullable = true)
     private double rating;
 
+    @Column(nullable = true)
+    private String contactNo;
+
+    @Column(nullable = true)
+    private String email;
+
+    @Column(nullable = true)
+    private int lockerNo;
+
+    @Column(nullable = true)
+    private String serviceOption;
+
+    @Column(nullable = true)
+    private Boolean veg;
+
+    @Column(nullable = true)
+    private Boolean nonVeg;
+
+    @Column(nullable = true)
+    private Boolean breakfast;
+
+    @Column(nullable = true)
+    private Boolean breaksnacks;
+
+    @Column(nullable = true)
+    private String category;
+
     // Constructors
     public Resort() {
     }
@@ -39,6 +66,26 @@ public class Resort {
         this.price = price;
         this.imageUrl = imageUrl;
         this.rating = rating;
+    }
+
+    public Resort(String name, String location, int rooms, double price, String imageUrl, double rating, 
+                  String contactNo, String email, int lockerNo, String serviceOption, 
+                  Boolean veg, Boolean nonVeg, Boolean breakfast, Boolean breaksnacks, String category) {
+        this.name = name;
+        this.location = location;
+        this.rooms = rooms;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.rating = rating;
+        this.contactNo = contactNo;
+        this.email = email;
+        this.lockerNo = lockerNo;
+        this.serviceOption = serviceOption;
+        this.veg = veg;
+        this.nonVeg = nonVeg;
+        this.breakfast = breakfast;
+        this.breaksnacks = breaksnacks;
+        this.category = category;
     }
 
     // Getters and Setters
@@ -97,4 +144,31 @@ public class Resort {
     public void setRating(double rating) {
         this.rating = rating;
     }
+
+    public String getContactNo() { return contactNo; }
+    public void setContactNo(String contactNo) { this.contactNo = contactNo; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public int getLockerNo() { return lockerNo; }
+    public void setLockerNo(int lockerNo) { this.lockerNo = lockerNo; }
+
+    public String getServiceOption() { return serviceOption; }
+    public void setServiceOption(String serviceOption) { this.serviceOption = serviceOption; }
+
+    public Boolean getVeg() { return veg; }
+    public void setVeg(Boolean veg) { this.veg = veg; }
+
+    public Boolean getNonVeg() { return nonVeg; }
+    public void setNonVeg(Boolean nonVeg) { this.nonVeg = nonVeg; }
+
+    public Boolean getBreakfast() { return breakfast; }
+    public void setBreakfast(Boolean breakfast) { this.breakfast = breakfast; }
+
+    public Boolean getBreaksnacks() { return breaksnacks; }
+    public void setBreaksnacks(Boolean breaksnacks) { this.breaksnacks = breaksnacks; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
 }

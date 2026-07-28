@@ -31,11 +31,23 @@ public class ResortController {
         String imageUrl = (String) resortRequest.get("imageUrl");
         Double rating = resortRequest.get("rating") != null ? ((Number) resortRequest.get("rating")).doubleValue() : 4.5;
 
+        String contactNo = (String) resortRequest.get("contactNo");
+        String email = (String) resortRequest.get("email");
+        Integer lockerNo = resortRequest.get("lockerNo") != null ? ((Number) resortRequest.get("lockerNo")).intValue() : null;
+        String serviceOption = (String) resortRequest.get("serviceOption");
+        Boolean veg = resortRequest.get("veg") != null ? (Boolean) resortRequest.get("veg") : false;
+        Boolean nonVeg = resortRequest.get("nonVeg") != null ? (Boolean) resortRequest.get("nonVeg") : false;
+        Boolean breakfast = resortRequest.get("breakfast") != null ? (Boolean) resortRequest.get("breakfast") : false;
+        Boolean breaksnacks = resortRequest.get("breaksnacks") != null ? (Boolean) resortRequest.get("breaksnacks") : false;
+        String category = (String) resortRequest.get("category");
+
         if (name == null || location == null || rooms == null || price == null) {
             return ResponseEntity.badRequest().body(Map.of("message", "Missing required fields"));
         }
 
-        Resort newResort = new Resort(name, location, rooms, price, imageUrl, rating);
+        Resort newResort = new Resort(name, location, rooms, price, imageUrl, rating, 
+                                      contactNo, email, lockerNo != null ? lockerNo : 0, serviceOption, 
+                                      veg, nonVeg, breakfast, breaksnacks, category);
         Resort saved = resortRepository.save(newResort);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -49,6 +61,16 @@ public class ResortController {
         String imageUrl = (String) resortRequest.get("imageUrl");
         Double rating = resortRequest.get("rating") != null ? ((Number) resortRequest.get("rating")).doubleValue() : null;
 
+        String contactNo = (String) resortRequest.get("contactNo");
+        String email = (String) resortRequest.get("email");
+        Integer lockerNo = resortRequest.get("lockerNo") != null ? ((Number) resortRequest.get("lockerNo")).intValue() : null;
+        String serviceOption = (String) resortRequest.get("serviceOption");
+        Boolean veg = resortRequest.get("veg") != null ? (Boolean) resortRequest.get("veg") : null;
+        Boolean nonVeg = resortRequest.get("nonVeg") != null ? (Boolean) resortRequest.get("nonVeg") : null;
+        Boolean breakfast = resortRequest.get("breakfast") != null ? (Boolean) resortRequest.get("breakfast") : null;
+        Boolean breaksnacks = resortRequest.get("breaksnacks") != null ? (Boolean) resortRequest.get("breaksnacks") : null;
+        String category = (String) resortRequest.get("category");
+
         Optional<Resort> resortOpt = resortRepository.findById(id);
         if (resortOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Resort not found"));
@@ -61,6 +83,15 @@ public class ResortController {
         if (price != null) resort.setPrice(price);
         if (imageUrl != null) resort.setImageUrl(imageUrl);
         if (rating != null) resort.setRating(rating);
+        if (contactNo != null) resort.setContactNo(contactNo);
+        if (email != null) resort.setEmail(email);
+        if (lockerNo != null) resort.setLockerNo(lockerNo);
+        if (serviceOption != null) resort.setServiceOption(serviceOption);
+        if (veg != null) resort.setVeg(veg);
+        if (nonVeg != null) resort.setNonVeg(nonVeg);
+        if (breakfast != null) resort.setBreakfast(breakfast);
+        if (breaksnacks != null) resort.setBreaksnacks(breaksnacks);
+        if (category != null) resort.setCategory(category);
 
         Resort updated = resortRepository.save(resort);
         return ResponseEntity.ok(updated);
