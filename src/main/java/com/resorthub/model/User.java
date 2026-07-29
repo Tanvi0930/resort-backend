@@ -31,6 +31,9 @@ public class User {
     @Column(nullable = true)
     private String joinDate;
 
+    @Column(nullable = true)
+    private String gender;
+
     // Constructors
     public User() {
     }
@@ -52,6 +55,14 @@ public class User {
         this.role = role;
         this.status = status;
         this.joinDate = joinDate;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public User(String emailOrPhone, String password, String name) {
