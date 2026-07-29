@@ -32,7 +32,7 @@ public class DevOtpService implements OtpService {
 
     @Override
     public void sendOtp(String mobile) {
-        String otp = String.format("%06d", new Random().nextInt(1_000_000));
+        String otp = String.format("%04d", new Random().nextInt(10_000));
         Instant expiry = Instant.now().plusSeconds(OTP_VALIDITY_SECONDS);
         otpStore.put(mobile, new OtpEntry(otp, expiry));
 
