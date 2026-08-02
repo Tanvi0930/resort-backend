@@ -55,6 +55,9 @@ public class Resort {
     @Column(nullable = true)
     private String category;
 
+    @Column(nullable = true)
+    private String videoUrl;
+
     // Constructors
     public Resort() {
     }
@@ -171,4 +174,7 @@ public class Resort {
 
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
+
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
 }

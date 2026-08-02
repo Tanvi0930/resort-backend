@@ -40,6 +40,7 @@ public class ResortController {
         Boolean breakfast = resortRequest.get("breakfast") != null ? (Boolean) resortRequest.get("breakfast") : false;
         Boolean breaksnacks = resortRequest.get("breaksnacks") != null ? (Boolean) resortRequest.get("breaksnacks") : false;
         String category = (String) resortRequest.get("category");
+        String videoUrl = (String) resortRequest.get("videoUrl");
 
         if (name == null || location == null || rooms == null || price == null) {
             return ResponseEntity.badRequest().body(Map.of("message", "Missing required fields"));
@@ -48,6 +49,7 @@ public class ResortController {
         Resort newResort = new Resort(name, location, rooms, price, imageUrl, rating, 
                                       contactNo, email, lockerNo != null ? lockerNo : 0, serviceOption, 
                                       veg, nonVeg, breakfast, breaksnacks, category);
+        newResort.setVideoUrl(videoUrl);
         Resort saved = resortRepository.save(newResort);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -70,6 +72,7 @@ public class ResortController {
         Boolean breakfast = resortRequest.get("breakfast") != null ? (Boolean) resortRequest.get("breakfast") : null;
         Boolean breaksnacks = resortRequest.get("breaksnacks") != null ? (Boolean) resortRequest.get("breaksnacks") : null;
         String category = (String) resortRequest.get("category");
+        String videoUrl = (String) resortRequest.get("videoUrl");
 
         Optional<Resort> resortOpt = resortRepository.findById(id);
         if (resortOpt.isEmpty()) {
@@ -92,6 +95,7 @@ public class ResortController {
         if (breakfast != null) resort.setBreakfast(breakfast);
         if (breaksnacks != null) resort.setBreaksnacks(breaksnacks);
         if (category != null) resort.setCategory(category);
+        if (videoUrl != null) resort.setVideoUrl(videoUrl);
 
         Resort updated = resortRepository.save(resort);
         return ResponseEntity.ok(updated);
