@@ -32,17 +32,16 @@ public class BookingController {
     public ResponseEntity<Booking> createBooking(@RequestBody Booking booking) {
         try {
             Booking _booking = bookingRepository.save(new Booking(
-                    booking.getResortName(), 
-                    booking.getGuestName(), 
-                    booking.getDate(), 
-                    booking.getStatus(), 
+                    booking.getResortName(),
+                    booking.getGuestName(),
+                    booking.getDate(),
+                    booking.getStatus(),
                     booking.getAmount(),
                     booking.getCategory(),
                     booking.getPeopleCount(),
                     booking.getRoomsCount(),
                     booking.getLockersCount(),
-                    booking.getServiceOptions()
-            ));
+                    booking.getServiceOptions()));
             return new ResponseEntity<>(_booking, HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
