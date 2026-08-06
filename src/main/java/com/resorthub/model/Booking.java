@@ -52,8 +52,8 @@ public class Booking {
         this.amount = amount;
     }
 
-    public Booking(String resortName, String guestName, String date, String status, double amount, 
-                   String category, Integer peopleCount, Integer roomsCount, Integer lockersCount, String serviceOptions) {
+    public Booking(String resortName, String guestName, String date, String status, double amount,
+            String category, Integer peopleCount, Integer roomsCount, Integer lockersCount, String serviceOptions) {
         this.resortName = resortName;
         this.guestName = guestName;
         this.date = date;

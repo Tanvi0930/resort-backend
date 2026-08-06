@@ -71,9 +71,9 @@ public class Resort {
         this.rating = rating;
     }
 
-    public Resort(String name, String location, int rooms, double price, String imageUrl, double rating, 
-                  String contactNo, String email, int lockerNo, String serviceOption, 
-                  Boolean veg, Boolean nonVeg, Boolean breakfast, Boolean breaksnacks, String category) {
+    public Resort(String name, String location, int rooms, double price, String imageUrl, double rating,
+            String contactNo, String email, int lockerNo, String serviceOption,
+            Boolean veg, Boolean nonVeg, Boolean breakfast, Boolean breaksnacks, String category) {
         this.name = name;
         this.location = location;
         this.rooms = rooms;
@@ -148,33 +148,83 @@ public class Resort {
         this.rating = rating;
     }
 
-    public String getContactNo() { return contactNo; }
-    public void setContactNo(String contactNo) { this.contactNo = contactNo; }
+    public String getContactNo() {
+        return contactNo;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public void setContactNo(String contactNo) {
+        this.contactNo = contactNo;
+    }
 
-    public int getLockerNo() { return lockerNo; }
-    public void setLockerNo(int lockerNo) { this.lockerNo = lockerNo; }
+    public String getEmail() {
+        return email;
+    }
 
-    public String getServiceOption() { return serviceOption; }
-    public void setServiceOption(String serviceOption) { this.serviceOption = serviceOption; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    public Boolean getVeg() { return veg; }
-    public void setVeg(Boolean veg) { this.veg = veg; }
+    public int getLockerNo() {
+        return lockerNo;
+    }
 
-    public Boolean getNonVeg() { return nonVeg; }
-    public void setNonVeg(Boolean nonVeg) { this.nonVeg = nonVeg; }
+    public void setLockerNo(int lockerNo) {
+        this.lockerNo = lockerNo;
+    }
 
-    public Boolean getBreakfast() { return breakfast; }
-    public void setBreakfast(Boolean breakfast) { this.breakfast = breakfast; }
+    public String getServiceOption() {
+        return serviceOption;
+    }
 
-    public Boolean getBreaksnacks() { return breaksnacks; }
-    public void setBreaksnacks(Boolean breaksnacks) { this.breaksnacks = breaksnacks; }
+    public void setServiceOption(String serviceOption) {
+        this.serviceOption = serviceOption;
+    }
 
-    public String getCategory() { return category; }
-    public void setCategory(String category) { this.category = category; }
+    public Boolean getVeg() {
+        return veg;
+    }
 
-    public String getVideoUrl() { return videoUrl; }
-    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
+    public void setVeg(Boolean veg) {
+        this.veg = veg;
+    }
+
+    public Boolean getNonVeg() {
+        return nonVeg;
+    }
+
+    public void setNonVeg(Boolean nonVeg) {
+        this.nonVeg = nonVeg;
+    }
+
+    public Boolean getBreakfast() {
+        return breakfast;
+    }
+
+    public void setBreakfast(Boolean breakfast) {
+        this.breakfast = breakfast;
+    }
+
+    public Boolean getBreaksnacks() {
+        return breaksnacks;
+    }
+
+    public void setBreaksnacks(Boolean breaksnacks) {
+        this.breaksnacks = breaksnacks;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
 }
