@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/api/resorts")
 public class ResortController {
 
@@ -29,6 +30,10 @@ public class ResortController {
         Integer rooms = (Integer) resortRequest.get("rooms") != null ? ((Number) resortRequest.get("rooms")).intValue()
                 : null;
         Double price = resortRequest.get("price") != null ? ((Number) resortRequest.get("price")).doubleValue() : null;
+        Double adultPrice = resortRequest.get("adultPrice") != null ? ((Number) resortRequest.get("adultPrice")).doubleValue() : null;
+        Double childPrice = resortRequest.get("childPrice") != null ? ((Number) resortRequest.get("childPrice")).doubleValue() : null;
+        if (price == null && adultPrice != null) price = adultPrice;
+
         String imageUrl = (String) resortRequest.get("imageUrl");
         Double rating = resortRequest.get("rating") != null ? ((Number) resortRequest.get("rating")).doubleValue()
                 : 4.5;
@@ -54,6 +59,8 @@ public class ResortController {
                 contactNo, email, lockerNo != null ? lockerNo : 0, serviceOption,
                 veg, nonVeg, breakfast, breaksnacks, category);
         newResort.setVideoUrl(videoUrl);
+        newResort.setAdultPrice(adultPrice != null ? adultPrice : price);
+        newResort.setChildPrice(childPrice);
         Resort saved = resortRepository.save(newResort);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -64,6 +71,8 @@ public class ResortController {
         String location = (String) resortRequest.get("location");
         Integer rooms = resortRequest.get("rooms") != null ? ((Number) resortRequest.get("rooms")).intValue() : null;
         Double price = resortRequest.get("price") != null ? ((Number) resortRequest.get("price")).doubleValue() : null;
+        Double adultPrice = resortRequest.get("adultPrice") != null ? ((Number) resortRequest.get("adultPrice")).doubleValue() : null;
+        Double childPrice = resortRequest.get("childPrice") != null ? ((Number) resortRequest.get("childPrice")).doubleValue() : null;
         String imageUrl = (String) resortRequest.get("imageUrl");
         Double rating = resortRequest.get("rating") != null ? ((Number) resortRequest.get("rating")).doubleValue()
                 : null;
@@ -95,6 +104,12 @@ public class ResortController {
             resort.setRooms(rooms);
         if (price != null)
             resort.setPrice(price);
+        if (adultPrice != null) {
+            resort.setAdultPrice(adultPrice);
+            resort.setPrice(adultPrice);
+        }
+        if (childPrice != null)
+            resort.setChildPrice(childPrice);
         if (imageUrl != null)
             resort.setImageUrl(imageUrl);
         if (rating != null)

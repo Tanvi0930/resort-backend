@@ -23,6 +23,12 @@ public class Resort {
     private double price;
 
     @Column(nullable = true)
+    private Double adultPrice;
+
+    @Column(nullable = true)
+    private Double childPrice;
+
+    @Column(nullable = true)
     private String imageUrl;
 
     @Column(nullable = true)
@@ -125,11 +131,31 @@ public class Resort {
     }
 
     public double getPrice() {
-        return price;
+        return (adultPrice != null && adultPrice > 0) ? adultPrice : price;
     }
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public Double getAdultPrice() {
+        return (adultPrice != null && adultPrice > 0) ? adultPrice : price;
+    }
+
+    public void setAdultPrice(Double adultPrice) {
+        this.adultPrice = adultPrice;
+    }
+
+    public Double getChildPrice() {
+        if (childPrice != null && childPrice > 0) {
+            return childPrice;
+        }
+        double base = getAdultPrice();
+        return (double) Math.round(base * 0.6);
+    }
+
+    public void setChildPrice(Double childPrice) {
+        this.childPrice = childPrice;
     }
 
     public String getImageUrl() {

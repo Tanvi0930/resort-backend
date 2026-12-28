@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/api/locations")
 public class LocationController {
 
@@ -23,12 +24,12 @@ public class LocationController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createLocation(@RequestBody Map<String, String> locationRequest) {
-        String city = locationRequest.get("city");
-        String state = locationRequest.get("state");
-        String pin = locationRequest.get("pin");
+    public ResponseEntity<?> createLocation(@RequestBody Map<String, Object> locationRequest) {
+        String city = locationRequest.get("city") != null ? locationRequest.get("city").toString() : "";
+        String state = locationRequest.get("state") != null ? locationRequest.get("state").toString() : "";
+        String pin = locationRequest.get("pin") != null ? locationRequest.get("pin").toString() : "";
 
-        if (city == null || state == null || pin == null) {
+        if (city.isEmpty() || state.isEmpty()) {
             return ResponseEntity.badRequest().body(Map.of("message", "Missing required fields"));
         }
 
@@ -38,20 +39,16 @@ public class LocationController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateLocation(@PathVariable Long id, @RequestBody Map<String, String> locationRequest) {
-        String city = locationRequest.get("city");
-        String state = locationRequest.get("state");
-        String pin = locationRequest.get("pin");
-
+    public ResponseEntity<?> updateLocation(@PathVariable Long id, @RequestBody Map<String, Object> locationRequest) {
         Optional<Location> locOpt = locationRepository.findById(id);
         if (locOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Location not found"));
         }
 
         Location location = locOpt.get();
-        if (city != null) location.setCity(city);
-        if (state != null) location.setState(state);
-        if (pin != null) location.setPin(pin);
+        if (locationRequest.get("city") != null) location.setCity(locationRequest.get("city").toString());
+        if (locationRequest.get("state") != null) location.setState(locationRequest.get("state").toString());
+        if (locationRequest.get("pin") != null) location.setPin(locationRequest.get("pin").toString());
         Location updated = locationRepository.save(location);
 
         return ResponseEntity.ok(updated);
