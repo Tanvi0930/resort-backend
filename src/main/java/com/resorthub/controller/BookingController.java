@@ -31,7 +31,7 @@ public class BookingController {
     @PostMapping
     public ResponseEntity<Booking> createBooking(@RequestBody Booking booking) {
         try {
-            Booking _booking = bookingRepository.save(new Booking(
+            Booking _booking = new Booking(
                     booking.getResortName(),
                     booking.getGuestName(),
                     booking.getDate(),
@@ -41,8 +41,14 @@ public class BookingController {
                     booking.getPeopleCount(),
                     booking.getRoomsCount(),
                     booking.getLockersCount(),
-                    booking.getServiceOptions()));
-            return new ResponseEntity<>(_booking, HttpStatus.CREATED);
+                    booking.getServiceOptions());
+            _booking.setBookingType(booking.getBookingType() == null || booking.getBookingType().isBlank() ? "Online" : booking.getBookingType());
+            _booking.setRazorpayOrderId(booking.getRazorpayOrderId());
+            _booking.setRazorpayPaymentId(booking.getRazorpayPaymentId());
+            _booking.setRazorpaySignature(booking.getRazorpaySignature());
+            _booking.setPaymentMethod(booking.getPaymentMethod());
+            _booking.setPaymentStatus(booking.getPaymentStatus());
+            return new ResponseEntity<>(bookingRepository.save(_booking), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -64,6 +70,14 @@ public class BookingController {
             _booking.setRoomsCount(booking.getRoomsCount());
             _booking.setLockersCount(booking.getLockersCount());
             _booking.setServiceOptions(booking.getServiceOptions());
+            if (booking.getBookingType() != null && !booking.getBookingType().isBlank()) {
+                _booking.setBookingType(booking.getBookingType());
+            }
+            if (booking.getRazorpayOrderId() != null) _booking.setRazorpayOrderId(booking.getRazorpayOrderId());
+            if (booking.getRazorpayPaymentId() != null) _booking.setRazorpayPaymentId(booking.getRazorpayPaymentId());
+            if (booking.getRazorpaySignature() != null) _booking.setRazorpaySignature(booking.getRazorpaySignature());
+            if (booking.getPaymentMethod() != null) _booking.setPaymentMethod(booking.getPaymentMethod());
+            if (booking.getPaymentStatus() != null) _booking.setPaymentStatus(booking.getPaymentStatus());
             return new ResponseEntity<>(bookingRepository.save(_booking), HttpStatus.OK);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
